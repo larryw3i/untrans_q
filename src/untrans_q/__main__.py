@@ -20,7 +20,9 @@ def parse_q(value):
                     pass
                 if parem_count == 0:
                     _value = value[1:i]
+                    _value = _value.strip()
                     _rem_value = value[i:]
+                    _rem_value = _rem_value.strip()
                     result = None
                     if _rem_value.startswith(or_oper):
                         _rem_value = _rem_value.removeprefix(or_oper)
@@ -48,9 +50,10 @@ def parse_q(value):
         else:
             _value = value.split(or_oper).split(and_opr)[0]
             _index = len(_value)
-            _value = _value[len(not_opr):]
             _value = _value.strip()
             _field,_value = _value.split('=')
+            _field = _field.strip()
+            _value = _value.strip()
             result = Q(**{_field:_value})
             _rem_value = value[_index:]
             _rem_value = _rem_value.strip()
@@ -60,6 +63,8 @@ def parse_q(value):
             elif _rem_value.startswith(and_opr):
                 _rem_value = removeprefix.removeprefix(and_opr)
                 result = result & parse_q(_rem_value)
+            else:
+                pass
             return result
 
 
